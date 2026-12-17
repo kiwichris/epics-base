@@ -20,7 +20,6 @@ DOCS = epicsRtemsInit.md
 
 INC += epicsRtemsInitHooks.h
 INC += epicsMemFs.h
-INC += epicsNtp.h
 INC += epicsRtemsInit.h
 
 rtemsCom_SRCS += rtems_config.c
@@ -47,7 +46,6 @@ rtemsCom_SRCS += epicsRtemsInitHookPre.c
 rtemsCom_SRCS += epicsRtemsInitHookPost.c
 endif
 rtemsCom_SRCS += epicsMemFs.c
-rtemsCom_SRCS += epicsNtp.c
 
 ifeq ($(RTEMS_TARGET_CPU),i386)
 rtemsCom_SRCS += ne2kpci.c

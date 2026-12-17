@@ -93,7 +93,7 @@
 
 #ifndef RTEMS_LEGACY_STACK
 // setup own ntp-client to get time
-#include "epicsNtp.h"
+#include "epicsSimpleNtp.h"
 epicsEventId dhcpDone;
 #endif
 
@@ -1170,7 +1170,7 @@ POSIX_Init ( void *argument __attribute__((unused)))
     printf("\n***** Ask ntp server once... *****\n");
     if (rtemsInit_NTP_server_ip[0]=='\0') {
       printf ("***** No NTP server ...\n");
-    } else if (epicsNtpGetTime(rtemsInit_NTP_server_ip, &now) < 0) {
+    } else if (epicsSimpleNtpGetTime(rtemsInit_NTP_server_ip, &now) < 0) {
       printf ("***** Can't get time from ntp ...\n");
     } else {
       if (clock_settime(CLOCK_REALTIME, &now) < 0){
